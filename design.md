@@ -44,14 +44,15 @@ Browser ──WebSocket──> Streaming Server (port 8080)
 - No third-party libraries — pure HTML/CSS/JS
 - Requires WebCodecs API (Chrome 94+, Edge 94+)
 
-## Essential component requirements
+## Specifications and status
+Software specifications are tracked in `dhf/specifications/` with full traceability. See `dhf/CONVENTIONS.md` for the ID scheme.
 
-| ID | Requirement | Status |
-|----|-------------|--------|
-| WR-1 | Client displays video streamed from the server | Implemented |
-| WR-2 | Client auto-reconnects when server becomes available (req #4) | Implemented |
-| WR-3 | Client distinguishes "cannot connect" vs "connected but no stream" (req #5) | Implemented |
-| WR-4 | User can manually disconnect (req #4) | Implemented |
+| DHF ID | Description | Status |
+|--------|-------------|--------|
+| SWSPEC-008 | Display streamed video | Implemented |
+| SWSPEC-009 | Auto-reconnect when server available | Implemented |
+| SWSPEC-010 | Distinguish connection error types | Implemented |
+| SWSPEC-011 | Manual disconnect | Implemented |
 
 ## Future: WebTransport migration
 The current transport uses WebSocket (TCP). The target is WebTransport (QUIC-native in browsers). Migration requires:
