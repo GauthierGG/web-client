@@ -1,0 +1,120 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#video-container {
+    position: relative;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+#video-canvas {
+    display: block;
+    max-width: 90vw;
+    max-height: 75vh;
+}
+
+#status-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    transition: opacity 0.3s;
+}
+
+#status-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#status-icon {
+    width: 48px;
+    height: 48px;
+    border: 3px solid #e0e0e0;
+    border-top-color: transparent;
+    border-radius: 50%;
+}
+
+#status-icon.spinning {
+    animation: spin 1s linear infinite;
+}
+
+#status-icon.error {
+    border-color: #ff4444;
+    border-top-color: #ff4444;
+    border-radius: 0;
+    width: 24px;
+    height: 24px;
+}
+
+#status-icon.connected {
+    border-color: #44cc44;
+    border-top-color: #44cc44;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#status-text {
+    font-size: 14px;
+    text-align: center;
+    max-width: 300px;
+}
+
+#controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#connect-btn {
+    padding: 8px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #4a6cf7;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#connect-btn:hover {
+    background: #3a5ce7;
+}
+
+#connect-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+#stats {
+    font-size: 12px;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+}
